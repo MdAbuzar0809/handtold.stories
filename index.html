@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handtold Stories | Handcrafted Keepsakes & Artisanal Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #965b38;
+      --primary-dark: #7a4628;
+      --accent: #d4a373;
+      --accent-soft: #faedcd;
+      --bg: #fefae0;
+      --bg-card: #ffffff;
+      --text: #283618;
+      --text-muted: #606c38;
+      --border: #e9edc9;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Navigation */
+    header { position: sticky; top: 0; background: rgba(254, 250, 224, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .nav-container { max-width: 1160px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; border: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp:hover { opacity: 0.9; }
+    .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+
+    /* Hero */
+    .hero { max-width: 1160px; margin: 0 auto; padding: 5rem 1.5rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
+    .hero-tag { display: inline-block; background: var(--accent-soft); color: var(--primary); padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .hero h1 { font-size: 3.25rem; line-height: 1.15; color: var(--text); margin-bottom: 1.25rem; }
+    .hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-image { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(40, 54, 24, 0.1); border: 8px solid #fff; }
+
+    /* Story / Owner */
+    .about-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 5rem 1.5rem; }
+    .about-container { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: center; }
+    .owner-img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); margin: 0 auto; }
+    .owner-details h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .owner-title { font-weight: 600; color: var(--primary); margin-bottom: 1rem; }
+
+    /* Products Section */
+    .section-wrap { max-width: 1160px; margin: 5rem auto; padding: 0 1.5rem; }
+    .section-head { text-align: center; margin-bottom: 3.5rem; }
+    .section-head h2 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+    .section-head p { color: var(--text-muted); font-size: 1.05rem; }
+    
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
+    .product-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
+    .product-thumb { height: 240px; width: 100%; object-fit: cover; }
+    .product-info { padding: 1.5rem; }
+    .product-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .product-desc { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 1rem; }
+    .product-price { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+
+    /* Instagram Showcase */
+    .insta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .insta-tile { border-radius: 12px; overflow: hidden; aspect-ratio: 1; position: relative; }
+    .insta-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .insta-tile:hover img { transform: scale(1.05); }
+
+    /* Contact & Store Info */
+    .contact-section { background: var(--bg-card); border-top: 1px solid var(--border); padding: 5rem 1.5rem; }
+    .contact-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; }
+    .contact-card { background: var(--bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); }
+    .info-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .info-icon { font-size: 1.4rem; line-height: 1; }
+    .info-text h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+    .info-text p, .info-text a { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* Floating WhatsApp Button */
+    .floating-wa { position: fixed; bottom: 25px; right: 25px; background: var(--whatsapp); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); z-index: 1000; transition: transform 0.2s; }
+    .floating-wa:hover { transform: scale(1.1); }
+
+    footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cta { justify-content: center; }
+      .about-container { grid-template-columns: 1fr; text-align: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Handtold Stories</a>
+      <nav class="nav-links">
+        <a href="#about">Our Story</a>
+        <a href="#products">Collection</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="https://wa.me/919503941807?text=Hi%20Handtold%20Stories,%20I'd%20like%20to%20place%20an%20order!" target="_blank" class="btn btn-whatsapp">
+        💬 WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">✨ Handcrafted from Yavatmal, Maharashtra</span>
+      <h1>Every creation holds a story waiting to be told.</h1>
+      <p>Discover bespoke handcrafted pieces, customized keepsakes, and artisanal creations made with passion and intention.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">Browse Collection</a>
+        <a href="https://instagram.com/handtold.stories" target="_blank" class="btn btn-instagram">Follow @handtold.stories</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Handcrafted goods" />
+    </div>
+  </section>
+
+  <!-- Founder / About Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Founder Portrait" class="owner-img" />
+      <div class="owner-details">
+        <div class="owner-title">MEET THE ARTISAN</div>
+        <h2>The Story Behind Handtold Stories</h2>
+        <p>Welcome to <strong>Handtold Stories</strong>. Based in Yavatmal, Maharashtra, we turn cherished memories and artistic ideas into tangible, handmade keepsakes. Every single piece is crafted by hand with careful attention to detail, quality, and soul.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products with Prices -->
+  <section class="section-wrap" id="products">
+    <div class="section-head">
+      <h2>Featured Collection</h2>
+      <p>Click order on any item to connect directly with us on WhatsApp.</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Handmade Story Journal" class="product-thumb" />
+        <div class="product-info">
+          <h3 class="product-name">Handmade Story Journal</h3>
+          <p class="product-desc">Vintage textured paper with custom handcrafted binding.</p>
+          <div class="product-footer">
+            <span class="product-price">₹499</span>
+            <a href="https://wa.me/919503941807?text=Hi,%20I'm%20interested%20in%20ordering%20the%20Handmade%20Story%20Journal%20(₹499)" class="btn btn-whatsapp" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80" alt="Studio Ceramic Mug" class="product-thumb" />
+        <div class="product-info">
+          <h3 class="product-name">Studio Ceramic Mug</h3>
+          <p class="product-desc">Hand-glazed aesthetic stoneware mug for your daily rituals.</p>
+          <div class="product-footer">
+            <span class="product-price">₹349</span>
+            <a href="https://wa.me/919503941807?text=Hi,%20I'm%20interested%20in%20ordering%20the%20Studio%20Ceramic%20Mug%20(₹349)" class="btn btn-whatsapp" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80" alt="Aroma Soy Candle" class="product-thumb" />
+        <div class="product-info">
+          <h3 class="product-name">Botanical Scented Candle</h3>
+          <p class="product-desc">Pure soy wax infused with soothing essential oils and botanicals.</p>
+          <div class="product-footer">
+            <span class="product-price">₹299</span>
+            <a href="https://wa.me/919503941807?text=Hi,%20I'm%20interested%20in%20ordering%20the%20Botanical%20Scented%20Candle%20(₹299)" class="btn btn-whatsapp" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=600&q=80" alt="Personalized Wooden Box" class="product-thumb" />
+        <div class="product-info">
+          <h3 class="product-name">Custom Keepsake Box</h3>
+          <p class="product-desc">Personalized hand-carved wooden box for letters & memories.</p>
+          <div class="product-footer">
+            <span class="product-price">₹699</span>
+            <a href="https://wa.me/919503941807?text=Hi,%20I'm%20interested%20in%20ordering%20the%20Custom%20Keepsake%20Box%20(₹699)" class="btn btn-whatsapp" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Feed Showcase -->
+  <section class="section-wrap" id="instagram">
+    <div class="section-head">
+      <h2>Follow on Instagram</h2>
+      <p>Catch work-in-progress reels and product reveals on <a href="https://instagram.com/handtold.stories" target="_blank" style="color: var(--primary); font-weight: 700;">@handtold.stories</a></p>
+    </div>
+    <div class="insta-grid">
+      <a href="https://instagram.com/handtold.stories" target="_blank" class="insta-tile">
+        <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?auto=format&fit=crop&w=400&q=80" alt="Handcrafted packaging" />
+      </a>
+      <a href="https://instagram.com/handtold.stories" target="_blank" class="insta-tile">
+        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=400&q=80" alt="Handmade art details" />
+      </a>
+      <a href="https://instagram.com/handtold.stories" target="_blank" class="insta-tile">
+        <img src="https://images.unsplash.com/photo-1456086272160-b28b0645b729?auto=format&fit=crop&w=400&q=80" alt="Journal craft process" />
+      </a>
+      <a href="https://instagram.com/handtold.stories" target="_blank" class="insta-tile">
+        <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=400&q=80" alt="Textured craft goods" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact & Studio Info -->
+  <section class="contact-section" id="contact">
+    <div class="contact-grid">
+      <div>
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Get in Touch</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Want to customize a gift or place a bulk order? Reach out directly via WhatsApp or visit our studio in Yavatmal.</p>
+        
+        <div class="contact-card">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div class="info-text">
+              <h4>Studio Address</h4>
+              <p>Yavatmal, Maharashtra - 445001, India</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">📱</span>
+            <div class="info-text">
+              <h4>WhatsApp & Call</h4>
+              <p><a href="https://wa.me/919503941807" target="_blank" style="font-weight: 600; color: var(--primary);">+91 9503941807</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">📸</span>
+            <div class="info-text">
+              <h4>Instagram</h4>
+              <p><a href="https://instagram.com/handtold.stories" target="_blank" style="font-weight: 600; color: var(--primary);">@handtold.stories</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="background: #fff; padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border);">
+          <h3 style="margin-bottom: 1.25rem;">Custom Order Inquiry</h3>
+          <form onsubmit="event.preventDefault(); window.location.href='https://wa.me/919503941807?text=' + encodeURIComponent('Hi! My name is ' + document.getElementById('cname').value + '. ' + document.getElementById('cmsg').value);">
+            <div style="margin-bottom: 1rem;">
+              <label style="display:block; font-size: 0.85rem; font-weight:600; margin-bottom:0.35rem;">Your Name</label>
+              <input type="text" id="cname" placeholder="Enter your name" required style="width:100%; padding:0.75rem; border:1px solid var(--border); border-radius:8px;" />
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display:block; font-size: 0.85rem; font-weight:600; margin-bottom:0.35rem;">Custom Order Details</label>
+              <textarea id="cmsg" rows="4" placeholder="Describe the item or customization you need..." required style="width:100%; padding:0.75rem; border:1px solid var(--border); border-radius:8px;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%;">Send Directly via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Action -->
+  <a href="https://wa.me/919503941807?text=Hi%20Handtold%20Stories!" class="floating-wa" target="_blank" title="Chat on WhatsApp">
+    💬
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Handtold Stories • Yavatmal, Maharashtra • All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
